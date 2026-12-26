@@ -1361,6 +1361,9 @@ function copyText(t){
 function shareRes(){
   if (!model || !cur) { toast('공유할 계산 결과가 없습니다'); return; }
   var t = shareText();
+  if (window.ShareChannel && ShareChannel.postMessage) {
+    try { ShareChannel.postMessage(t); return; } catch (x) {}
+  }
   if (navigator.share) {
     navigator.share({ text:t }).catch(function(e){ if (!e || e.name !== 'AbortError') copyText(t); });
   } else copyText(t);
